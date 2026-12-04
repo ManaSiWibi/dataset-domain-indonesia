@@ -12,6 +12,7 @@ Four dataset directories, each with its own provenance, plus two scripts and the
 | `ipsniper/` | https://ipsniper.info | One zone file per TLD (`co.id.txt`, `id.txt`, …) — 4,624,009 lines, 997,291 unique domains | — |
 | `Domains Project/` | https://domainsproject.org | — | `domain2multi-id00.txt` (2,544,669 lines) |
 | `commoncrawl/` | https://commoncrawl.org Host Index v2 (HF mirror) | — | `domain2multi-id.txt` (420,735 lines) |
+| `sea-gov/` (root) | OpLumina government-domains.txt (Apache-2.0) | 11 country-specific government ccTLD files | One sorted unique domain per line; Southeast Asia |
 | `combine.py` (root) | generator | — | writes `latest.txt` + `latest.csv` |
 | `audit.py` (root) | verifier | — | prints every readme table, validates `latest.txt` |
 | `latest.txt` (root) | `combine.py` output | — | union, 3,158,988 lines, sorted by `(-source_count, domain)` |
@@ -22,6 +23,7 @@ File formats differ — lines are not always domains:
 - ipsniper = zone-file lines: `domain\tIN\t<record>\t<value>` (A/AAAA/NS/MX/CNAME, one record per line) — 4.6M lines but only 997,291 distinct domains.
 - Domains Project = bare domain, one per line, with duplicates (2,544,669 lines → 2,073,720 unique).
 - Common Crawl = bare registered domain, one per line; 1 line is not a domain and is dropped by normalization.
+- `sea-gov/<cc>.txt` = sorted unique government-namespace domains for 11 Southeast Asian countries, extracted from a pinned upstream snapshot; includes government-adjacent subdomains from THC bulk data.
 
 `Tranco/top-1m/domain.txt` is a smaller filtered subset vs the full `Tranco/domains.txt` — both come from the same Tranco download but filtered with different criteria. Keep both unless the maintainer says otherwise.
 
@@ -65,4 +67,5 @@ Every number in `readme.md` is produced by `python3 audit.py` — never hand-edi
 
 - `readme.md` prose is in English. Keep the `Last updated: <DD/MM/YY>` first line, the `#` section headings, and the fenced command blocks in their current shape — bump the date on every data refresh.
 - Filenames are lowercase, dot-suffixed by TLD (`co.id.txt`), one zone per file.
+- `sea-gov/` files are lowercase ISO 3166-1 alpha-2 country codes, one sorted unique domain per line.
 - No automated CI or pre-commit — verification is `python3 audit.py`.

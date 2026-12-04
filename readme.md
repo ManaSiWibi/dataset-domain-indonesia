@@ -211,6 +211,24 @@ Files:
 - `audit.py` — regenerates every table in this file and validates `latest.txt` (exit code 1 on any mismatch).
 
 
+# Southeast Asian government ccTLD extract
+One sorted, deduplicated domain per line in each country-code file. Source: [OpLumina/government-domains.txt](https://github.com/OpLumina/government-domains.txt), pinned to commit `4df97894926a6778ef05ffd9b73758df6c4ffae9` (2026-05-19). The source compiles subdomains from THC bulk data and additional root-domain sources; lists include government and government-adjacent subdomains and are not an official registry inventory. Extracted only country government namespaces; Indonesia includes `.go.id` and `.mil.id`.
+
+| File | Country | Government suffix | Domains |
+|---|---|---|---:|
+| `sea-gov/bn.txt` | Brunei Darussalam | `.gov.bn` | 997 |
+| `sea-gov/kh.txt` | Cambodia | `.gov.kh` | 4,702 |
+| `sea-gov/id.txt` | Indonesia | `.go.id`, `.mil.id` | 172,483 |
+| `sea-gov/la.txt` | Laos | `.gov.la` | 1,523 |
+| `sea-gov/mm.txt` | Myanmar | `.gov.mm` | 1,121 |
+| `sea-gov/my.txt` | Malaysia | `.gov.my` | 17,564 |
+| `sea-gov/ph.txt` | Philippines | `.gov.ph` | 16,342 |
+| `sea-gov/sg.txt` | Singapore | `.gov.sg` | 7,363 |
+| `sea-gov/th.txt` | Thailand | `.go.th` | 58,984 |
+| `sea-gov/tl.txt` | Timor-Leste | `.gov.tl` | 1,200 |
+| `sea-gov/vn.txt` | Vietnam | `.gov.vn` | 27,134 |
+
+The source repository is licensed under Apache-2.0; see [`sea-gov/LICENSE`](sea-gov/LICENSE). Data snapshot attribution: [THC bulk subdomain data](https://ip.thc.org/docs/bulk-data-access), plus the source README's additional country root-domain contributions. File names use ISO 3166-1 alpha-2 country codes.
 # Sources
 https://domainsproject.org/
 
